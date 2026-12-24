@@ -41,9 +41,9 @@ jruby:
 truffleruby:
   allow_failure: true
   before_script:
-    - dnf install -y gcc make sqlite-devel git libxslt-devel libxml2-devel xz
+    - *system_deps
     - *before_script
-  image: "ghcr.io/graalvm/truffleruby-community:latest"
+  image: "ghcr.io/truffleruby/truffleruby:latest"
   script:
     - bundle exec rake test
   artifacts:
