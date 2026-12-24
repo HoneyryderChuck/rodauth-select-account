@@ -1,0 +1,13 @@
+<div class="list-group">
+  <% rodauth.accounts_in_session.each do |account| %>
+    <% unless account[rodauth.account_id_column] == rodauth.session_value %>
+      <form method="post" class="rodauth" role="form" id="select-account-form">
+        <%= rodauth.csrf_tag %>
+        <input type="hidden" name="<%= rodauth.login_param %>" value="<%= account[rodauth.login_column] %>" />
+        <button type="submit" class="list-group-item list-group-item-action">
+          <%= account[rodauth.login_column] %>
+        </button>
+      </form>
+    <% end %>
+  <% end %>
+</div>
