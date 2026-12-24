@@ -89,7 +89,7 @@ class SelectAccountTest < Minitest::Test
     opts
   end
 
-  def roda(type = nil, &block)
+  def roda(type = nil, &)
     app = Class.new(Base)
     app.opts[:unsupported_block_result] = :raise
     app.opts[:unsupported_matcher] = :raise
@@ -103,7 +103,7 @@ class SelectAccountTest < Minitest::Test
       already_logged_in { redirect "/" }
       instance_exec(&rodauth_block)
     end
-    app.route(&block)
+    app.route(&)
     app.precompile_rodauth_templates unless @no_precompile
     app.freeze unless @no_freeze
     self.app = app

@@ -32,15 +32,7 @@ platform :mri do
 end
 
 platform :mri, :truffleruby do
-  if RUBY_VERSION >= "3.0.0"
-    gem "sqlite3"
-  elsif RUBY_VERSION >= "2.7.0"
-    gem "sqlite3", "< 1.7.0"
-  elsif RUBY_VERSION >= "2.6.0"
-    gem "sqlite3", "< 1.6.0"
-  else
-    gem "sqlite3", "< 1.5.0"
-  end
+  gem "sqlite3"
 end
 
 platform :jruby do

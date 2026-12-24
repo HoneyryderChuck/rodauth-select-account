@@ -136,7 +136,7 @@ Default translations shipping with `rodauth-select-account` can be found [in thi
 
 ## Ruby support policy
 
-The minimum Ruby version required to run `rodauth-select-account` is 2.4 . Besides that, it supports all rubies that rodauth and roda support, including JRuby and truffleruby.
+The minimum Ruby version required to run `rodauth-select-account` is 3.3 . Besides that, it supports all rubies that rodauth and roda support, including JRuby and truffleruby.
 
 ## Development
 
