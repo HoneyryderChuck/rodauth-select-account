@@ -26,9 +26,6 @@ variables:
   CI: 1
   PARALLEL: 1
 jruby:
-  cache:
-    paths:
-      - vendor/jruby
   allow_failure: true
   variables:
     JRUBY_OPTS: --debug
