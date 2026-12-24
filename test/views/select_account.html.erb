@@ -1,0 +1,25 @@
+<h2>Select an account</h2>
+
+<ul>
+  <% rodauth.accounts_in_session.each_with_index do |account, idx| %>
+    <li>
+      <form
+        method="post"
+        action="<%= rodauth.select_account_path %>"
+        class="rodauth"
+        role="form"
+        id="select-account-form-<%= idx %>"
+      >
+        <%= rodauth.csrf_tag(rodauth.select_account_path) %>
+
+        <input
+          type="hidden"
+          name="<%= rodauth.login_param %>"
+          value="<%= account[:email] %>"
+        >
+
+        <input type="submit" value="<%= account[:email] %>">
+      </form>
+    </li>
+  <% end %>
+</ul>

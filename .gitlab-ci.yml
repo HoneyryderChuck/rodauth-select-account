@@ -26,9 +26,6 @@ variables:
   CI: 1
   PARALLEL: 1
 jruby:
-  cache:
-    paths:
-      - vendor/jruby
   allow_failure: true
   variables:
     JRUBY_OPTS: --debug
@@ -44,9 +41,9 @@ jruby:
 truffleruby:
   allow_failure: true
   before_script:
-    - dnf install -y gcc make sqlite-devel git libxslt-devel libxml2-devel xz
+    - *system_deps
     - *before_script
-  image: "ghcr.io/graalvm/truffleruby-community:latest"
+  image: "ghcr.io/truffleruby/truffleruby:latest"
   script:
     - bundle exec rake test
   artifacts:
@@ -86,6 +83,22 @@ ruby40:
   artifacts:
     paths:
       - "coverage/"
+
+herb:lint:
+  image: node:24
+  script:
+    - npx --yes @herb-tools/linter
+
+herb:format:
+  image: node:24
+  script:
+    - npx --yes @herb-tools/formatter --check
+
+herb:analyze:
+  image: ruby:4.0
+  script:
+    - gem install herb
+    - herb analyze .
 
 coverage:
   stage: prepare

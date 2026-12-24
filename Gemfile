@@ -25,6 +25,7 @@ gem "simplecov"
 gem "webmock"
 
 platform :mri do
+  gem "herb"
   gem "rubocop"
   gem "rubocop-performance"
   gem "rubocop-sequel"

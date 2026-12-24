@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<title><%= @title %></title>
+</head>
+<body>
+  <% if error_msg = opts[:sessions_convert_symbols] ? flash['error'] : flash[:error] %>
+    <div id='error_flash'>
+      <%= error_msg %>
+    </div>
+  <% end %>
+  <% if notice_msg = opts[:sessions_convert_symbols] ? flash['notice'] : flash[:notice] %>
+    <div id='notice_flash'>
+      <%= notice_msg %>
+    </div>
+  <% end%>
+<nav>
+<a href="/">Home</a>
+<a href='/select-account'>Accounts</a>
+<% if rodauth.logged_in? %>
+  <a href='/add-account'>Add Account</a>
+<% end %>
+</nav>
+<%= yield %>
+</body>
+</html>
