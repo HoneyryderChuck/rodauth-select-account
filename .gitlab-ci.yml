@@ -87,6 +87,22 @@ ruby40:
     paths:
       - "coverage/"
 
+herb:lint:
+  image: node:24
+  script:
+    - npx --yes @herb-tools/linter
+
+herb:format:
+  image: node:24
+  script:
+    - npx --yes @herb-tools/formatter --check
+
+herb:analyze:
+  image: ruby:4.0
+  script:
+    - gem install herb
+    - herb analyze .
+
 coverage:
   stage: prepare
   coverage: '/coverage: \d+ \/ \d+ \((\d+.\d+\%)/'
